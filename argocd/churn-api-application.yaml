@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: churn-api
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/Rafi1945/churn-mlops-gitops.git
+    targetRevision: main
+    path: apps/churn-api
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: churn-api
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
