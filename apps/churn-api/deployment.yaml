@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: churn-api
-          image: rafi1945/churn-mlops-api:c8ae5c968ea3546e1264dd249481f8202827e845
+          image: rafi1945/churn-mlops-api:958b8fc85198266a097c3c41be7e9c25641c444c
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
